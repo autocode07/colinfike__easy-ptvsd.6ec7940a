@@ -32,9 +32,17 @@ class wait_and_break:
         """Run ptvsd code and continue with decorated function."""
 
         def wait_and_break_deco(*args, **kwargs):
-            ptvsd.enable_attach(self.secret, address=self.address)
+            """TODO: Implement this function"""
+            # Enable ptvsd with the configured secret and address
+            ptvsd.enable_attach(secret=self.secret, address=self.address)
+    
+            # Wait for debugger to attach
             ptvsd.wait_for_attach()
+    
+            # Break into debugger
             ptvsd.break_into_debugger()
+    
+            # Call the original function and return its result
             return function(*args, **kwargs)
 
         return wait_and_break_deco
